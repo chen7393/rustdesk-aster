@@ -33,8 +33,6 @@ env:
 jobs:
   build-RustDeskTempTopMostWindow:
     runs-on: ${{ inputs.target }}
-    strategy:
-        fail-fast: false
     env:
       build_output_dir: RustDeskTempTopMostWindow/WindowInjection/${{ inputs.platform }}/${{ inputs.configuration }}
     steps:
