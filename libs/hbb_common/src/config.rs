@@ -1222,6 +1222,25 @@ impl Config {
                     id = (id << 8) | (*x as u32);
                 }
                 id &= 0x1FFFFFFF;
+                #[cfg(windows)]
+                {
+                    // ASTER / multi-seat patch: the auto id is derived from the MAC
+                    // address, so every instance on the same machine would end up with
+                    // the same id. Mix in the session scope so each seat gets its own id.
+                    if let Ok(scope) = std::env::var("RUSTDESK_SESSION_SCOPE") {
+                        let scope = scope.trim();
+                        if !scope.is_empty() {
+                            let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+                            for b in scope.as_bytes() {
+                                h ^= *b as u64;
+                                h = h.wrapping_mul(0x0000_0100_0000_01b3);
+                            }
+                            id ^= ((h >> 32) as u32) & 0x1FFF_FFFF;
+                            id &= 0x1FFF_FFFF;
+                            log::info!("multi-session: id mixed for scope '{}'", scope);
+                        }
+                    }
+                }
                 log::info!("Generated id {}", id);
                 Some(id.to_string())
             } else {
