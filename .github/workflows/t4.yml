@@ -1,0 +1,8 @@
+name: T4 nested bridge
+on:
+  workflow_dispatch:
+jobs:
+  x:
+    uses: ./.github/workflows/bridge.yml
+    with:
+      use-cache: false
