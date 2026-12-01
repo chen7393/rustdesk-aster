@@ -438,6 +438,21 @@ pub fn core_main() -> Option<CoreMainAction> {
                 import_config(&filepath);
             }
             return None;
+        } else if args[0] == "--set-password-local" {
+            // ASTER multi-seat patch: set the permanent password straight into the
+            // local config file, without requiring an installation or the service IPC.
+            if is_cli_setting_change_disabled() {
+                println!("Settings are disabled!");
+            } else if config::Config::is_disable_change_permanent_password() {
+                println!("Changing permanent password is disabled!");
+            } else if args.len() == 2 {
+                if config::Config::set_permanent_password(&args[1]) {
+                    println!("Done!");
+                } else {
+                    println!("Failed!");
+                }
+            }
+            return None;
         } else if args[0] == "--password" {
             if is_cli_setting_change_disabled() {
                 println!("Settings are disabled!");
