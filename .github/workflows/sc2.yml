@@ -1,0 +1,11 @@
+name: sc2 reusable secrets in env
+on:
+  workflow_call:
+  workflow_dispatch:
+env:
+  FOO: "${{ secrets.NONEXISTENT }}"
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "sc2 ok"
