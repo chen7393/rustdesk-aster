@@ -1,0 +1,6 @@
+name: sc3 caller of sc2
+on:
+  workflow_dispatch:
+jobs:
+  x:
+    uses: ./.github/workflows/sc2.yml
