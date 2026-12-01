@@ -1,0 +1,12 @@
+name: T5 nested tpm full inputs
+on:
+  workflow_dispatch:
+jobs:
+  x:
+    uses: ./.github/workflows/third-party-RustDeskTempTopMostWindow.yml
+    with:
+      upload-artifact: false
+      target: windows-2022
+      configuration: Release
+      platform: x64
+      target_version: Windows10
